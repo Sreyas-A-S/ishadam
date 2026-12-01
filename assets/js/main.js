@@ -1173,6 +1173,20 @@ document.addEventListener('dragstart', (e) => {
 });
 
 (function () {
+  const wrap = document.getElementById('artistNameCycle');
+  if (!wrap || wrap.children.length < 2) return;
+  const [en, ml] = wrap.children;
+  let showMl = false;
+  setInterval(() => {
+    showMl = !showMl;
+    en.style.opacity = showMl ? '0' : '1';
+    en.style.filter = showMl ? 'blur(4px)' : 'blur(0px)';
+    ml.style.opacity = showMl ? '1' : '0';
+    ml.style.filter = showMl ? 'blur(0px)' : 'blur(4px)';
+  }, 3800);
+})();
+
+(function () {
   const sec = document.getElementById('testimonials');
   const header = document.getElementById('testimonialsHeader');
   if (!sec || !header) return;

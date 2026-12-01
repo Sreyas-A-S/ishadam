@@ -1,0 +1,51 @@
+package models
+
+import "time"
+
+// AdminUser represents an admin account stored in PostgreSQL.
+type AdminUser struct {
+	ID           uint      `gorm:"primaryKey" json:"id"`
+	Username     string    `gorm:"size:80;uniqueIndex;not null" json:"username"`
+	PasswordHash string    `gorm:"size:255;not null" json:"-"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
+}
+
+// Category represents a product or service category.
+type Category struct {
+	ID        uint      `gorm:"primaryKey" json:"id"`
+	Name      string    `gorm:"size:120;not null" json:"name"`
+	Slug      string    `gorm:"size:140;uniqueIndex;not null" json:"slug"`
+	Type      string    `gorm:"size:20;not null;default:product" json:"type"` // "product" or "service"
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// Product represents an item in the store.
+type Product struct {
+	ID          uint      `gorm:"primaryKey" json:"id"`
+	Name        string    `gorm:"size:160;not null" json:"name"`
+	CategoryID  uint      `gorm:"not null;index" json:"category_id"`
+	Category    Category  `gorm:"foreignKey:CategoryID" json:"category"`
+	Price       float64   `gorm:"type:numeric(10,2);not null;default:0" json:"price"`
+	Stock       int       `gorm:"not null;default:0" json:"stock"`
+	Status      string    `gorm:"size:20;not null;default:active" json:"status"` // "active" or "inactive"
+	ImageURL    string    `gorm:"size:500" json:"image_url"`
+	Description string    `gorm:"type:text" json:"description"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+// Service represents a service offering.
+type Service struct {
+	ID          uint      `gorm:"primaryKey" json:"id"`
+	Name        string    `gorm:"size:160;not null" json:"name"`
+	CategoryID  uint      `gorm:"not null;index" json:"category_id"`
+	Category    Category  `gorm:"foreignKey:CategoryID" json:"category"`
+	Price       float64   `gorm:"type:numeric(10,2);not null;default:0" json:"price"`
+	Duration    string    `gorm:"size:60" json:"duration"`
+	Status      string    `gorm:"size:20;not null;default:active" json:"status"` // "active" or "inactive"
+	Description string    `gorm:"type:text" json:"description"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}

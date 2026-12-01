@@ -1,0 +1,60 @@
+package routes
+
+import (
+	"ishadam-admin/internal/config"
+	"ishadam-admin/internal/handler"
+	"ishadam-admin/internal/middleware"
+	"ishadam-admin/internal/repository"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
+)
+
+// Register mounts all admin routes under the configured custom AdminPath.
+func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
+	r.Use(middleware.SecurityHeaders())
+
+	adminRepo := repository.NewAdminRepository(db)
+	catRepo := repository.NewCategoryRepository(db)
+	prodRepo := repository.NewProductRepository(db)
+	svcRepo := repository.NewServiceRepository(db)
+
+	limiter := middleware.NewBruteForceLimiter(5, 15*time.Minute)
+	captcha := middleware.NewCaptchaStore()
+
+	authH := handler.NewAuthHandler(cfg, adminRepo, limiter, captcha)
+	dashH := handler.NewDashboardHandler(cfg.AdminPath, catRepo, prodRepo, svcRepo)
+	catH := handler.NewCategoryHandler(cfg.AdminPath, catRepo)
+	prodH := handler.NewProductHandler(cfg.AdminPath, prodRepo, catRepo)
+	svcH := handler.NewServiceHandler(cfg.AdminPath, svcRepo, catRepo)
+
+	public := r.Group(cfg.AdminPath)
+	{
+		public.GET("/login", authH.LoginPage)
+		public.POST("/login", authH.LoginSubmit)
+		public.POST("/logout", authH.Logout)
+	}
+
+	admin := r.Group(cfg.AdminPath)
+	admin.Use(middleware.RequireAuth(cfg.AdminPath, cfg.SessionSecret))
+	{
+		admin.GET("", dashH.Index)
+		admin.GET("/", dashH.Index)
+
+		admin.GET("/categories", catH.List)
+		admin.POST("/categories", catH.Create)
+		admin.POST("/categories/:id/update", catH.Update)
+		admin.POST("/categories/:id/delete", catH.Delete)
+
+		admin.GET("/products", prodH.List)
+		admin.POST("/products", prodH.Create)
+		admin.POST("/products/:id/update", prodH.Update)
+		admin.POST("/products/:id/delete", prodH.Delete)
+
+		admin.GET("/services", svcH.List)
+		admin.POST("/services", svcH.Create)
+		admin.POST("/services/:id/update", svcH.Update)
+		admin.POST("/services/:id/delete", svcH.Delete)
+	}
+}

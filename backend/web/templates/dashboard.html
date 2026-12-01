@@ -1,0 +1,21 @@
+{{template "header" .}}
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+  <a href="{{.AdminPath}}/categories" class="bg-white p-6 rounded-xl border border-slate-200 hover:border-emerald-400 transition">
+    <p class="text-sm text-slate-500">Total Categories</p>
+    <p class="text-3xl font-bold text-slate-900 mt-1">{{.CategoryCount}}</p>
+  </a>
+  <a href="{{.AdminPath}}/products" class="bg-white p-6 rounded-xl border border-slate-200 hover:border-emerald-400 transition">
+    <p class="text-sm text-slate-500">Total Products</p>
+    <p class="text-3xl font-bold text-slate-900 mt-1">{{.ProductCount}}</p>
+  </a>
+  <a href="{{.AdminPath}}/services" class="bg-white p-6 rounded-xl border border-slate-200 hover:border-emerald-400 transition">
+    <p class="text-sm text-slate-500">Total Services</p>
+    <p class="text-3xl font-bold text-slate-900 mt-1">{{.ServiceCount}}</p>
+  </a>
+</div>
+
+<div class="bg-white p-6 rounded-xl border border-slate-200">
+  <h2 class="text-base font-semibold text-slate-900 mb-2">Quick Start</h2>
+  <p class="text-sm text-slate-600">Create Categories first, then add Products and Services under them.</p>
+</div>
+{{template "footer" .}}

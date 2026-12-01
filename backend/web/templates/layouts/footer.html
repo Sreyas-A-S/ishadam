@@ -1,0 +1,44 @@
+{{define "footer"}}
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+
+    function applyCollapsedState(collapsed) {
+      if (collapsed) {
+        sidebar.classList.remove('w-64');
+        sidebar.classList.add('w-20');
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.add('lg:hidden'));
+      } else {
+        sidebar.classList.remove('w-20');
+        sidebar.classList.add('w-64');
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.remove('lg:hidden'));
+      }
+    }
+
+    function toggleDesktopSidebar() {
+      const next = !sidebar.classList.contains('w-20');
+      localStorage.setItem('ishadam_sidebar_collapsed', next ? '1' : '0');
+      applyCollapsedState(next);
+    }
+
+    function toggleMobileSidebar(open) {
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    if (localStorage.getItem('ishadam_sidebar_collapsed') === '1') {
+      applyCollapsedState(true);
+    }
+  </script>
+</body>
+</html>
+{{end}}
