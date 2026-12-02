@@ -10,8 +10,6 @@ import (
 type Config struct {
 	Port          string
 	AdminPath     string
-	AdminUser     string
-	AdminPass     string
 	SessionSecret string
 	CookieSecure  bool
 	DBHost        string
@@ -33,8 +31,6 @@ func Load() *Config {
 	return &Config{
 		Port:          getEnv("PORT", "8080"),
 		AdminPath:     adminPath,
-		AdminUser:     getEnv("ADMIN_USER", "admin"),
-		AdminPass:     getEnv("ADMIN_PASS", "changeme123"),
 		SessionSecret: getEnv("ADMIN_SESSION_SECRET", "change-this-secret-in-production"),
 		CookieSecure:  getEnv("COOKIE_SECURE", "false") == "true",
 		DBHost:        getEnv("DB_HOST", "localhost"),
