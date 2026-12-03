@@ -12,7 +12,7 @@
 </head>
 <body class="bg-[#FBF9F5] text-[#173722] antialiased">
   <div id="preloader" class="fixed inset-0 z-50 bg-[#112417] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
-    <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-12 w-auto object-contain animate-pulse" />
+    <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-12 w-auto object-contain bg-[#FBF9F5] px-3 py-1.5 rounded-xl shadow-md animate-pulse" />
     <div class="w-6 h-6 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin"></div>
   </div>
   <div class="min-h-screen flex">
@@ -23,8 +23,8 @@
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#173722] text-[#F5F2EB] flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0">
       <div class="h-16 flex items-center justify-between px-4 border-b border-[#265030]">
         <a href="{{.AdminPath}}" class="flex items-center gap-2.5 overflow-hidden">
-          <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-8 w-auto object-contain shrink-0" />
-          <span class="sidebar-label text-xs uppercase tracking-widest text-[#D4AF37] font-semibold whitespace-nowrap">Admin</span>
+          <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-9 w-auto object-contain shrink-0 bg-[#FBF9F5] px-2 py-1 rounded-lg shadow-sm" />
+          <span class="sidebar-label text-[11px] uppercase tracking-widest text-[#D4AF37] font-semibold whitespace-nowrap">Admin</span>
         </a>
         <button type="button" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex p-1.5 rounded-lg text-[#C5D1C8] hover:text-white hover:bg-[#265030]" title="Collapse sidebar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
