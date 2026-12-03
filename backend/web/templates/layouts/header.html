@@ -40,11 +40,22 @@
       }
       table.datatable tbody td:last-child { border-bottom: none; padding-top: 0.625rem !important; }
     }
+    @keyframes quoteScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .quote-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+      animation: quoteScroll 26s linear infinite;
+    }
+    .quote-marquee:hover { animation-play-state: paused; }
   </style>
 </head>
 <body class="bg-[#EFECE4] text-[#173722] antialiased">
   <div id="preloader" class="fixed inset-0 z-50 bg-[#112417] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
-    <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-12 w-auto object-contain bg-[#FBF9F5] px-3 py-1.5 rounded-xl shadow-md animate-pulse" />
+    <img src="/assets/images/ishadam-header-logo-hd.webp" alt="Ishadam" class="h-12 w-auto object-contain bg-[#FBF9F5] px-3 py-1.5 rounded-xl shadow-md animate-pulse" />
     <div class="w-6 h-6 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin"></div>
   </div>
   <div class="min-h-screen flex">
@@ -55,7 +66,7 @@
     <aside id="sidebar" class="fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-40 w-64 bg-[#173722] text-[#F5F2EB] flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0">
       <div class="h-16 shrink-0 flex items-center justify-between px-4 border-b border-[#265030]">
         <a href="{{.AdminPath}}" class="flex items-center overflow-hidden">
-          <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-9 w-auto object-contain shrink-0 bg-[#FBF9F5] px-2 py-1 rounded-lg shadow-sm" />
+          <img src="/assets/images/ishadam-header-logo-hd.webp" alt="Ishadam" class="h-9 w-auto object-contain shrink-0 bg-[#FBF9F5] px-2 py-1 rounded-lg shadow-sm" />
         </a>
         <button type="button" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex p-1.5 rounded-lg text-[#C5D1C8] hover:text-white hover:bg-[#265030]" title="Collapse sidebar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -93,11 +104,14 @@
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0">
       <header class="h-16 bg-white border-b border-[#E5E0D5] flex items-center justify-between px-4 lg:px-8">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 shrink-0">
           <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-[#173722] hover:bg-[#F5F2EB]">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
           <h1 class="text-lg font-semibold text-[#173722]">{{.Title}}</h1>
+        </div>
+        <div id="dailyQuoteWrap" class="hidden md:flex flex-1 mx-6 overflow-hidden">
+          <span id="dailyQuoteText" class="quote-marquee text-xs italic text-[#4A5D4E]"></span>
         </div>
         <div class="flex items-center gap-3">
           <a href="/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-[#D5CFC2] text-[#173722] hover:bg-[#F5F2EB] transition">

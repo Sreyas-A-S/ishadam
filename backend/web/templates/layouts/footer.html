@@ -68,6 +68,19 @@
         });
       }
     });
+
+    (function() {
+      var el = document.getElementById('dailyQuoteText');
+      if (!el) return;
+      fetch('{{.AdminPath}}/daily-quote')
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(d) {
+          if (d && d.quote) {
+            el.textContent = '“' + d.quote + '” — ' + (d.author || 'Ishadam');
+          }
+        })
+        .catch(function() {});
+    })();
   </script>
 </body>
 </html>

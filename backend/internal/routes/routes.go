@@ -51,6 +51,7 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 	{
 		admin.GET("", dashH.Index)
 		admin.GET("/", dashH.Index)
+		admin.GET("/daily-quote", dashH.DailyQuote)
 
 		admin.GET("/password", authH.ChangePasswordPage)
 		admin.POST("/password", authH.ChangePasswordSubmit)
