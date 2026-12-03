@@ -134,8 +134,9 @@
   <div class="w-full h-8 sm:h-10 bg-[#FAF6EE] bg-repeat-x bg-center opacity-55 border-b border-[#ECE3CF]" style="background-image: url('assets/images/botanical-divider-pattern.webp'); background-size: auto 100%;"></div>
 
   <!-- Idakka & Sopana Sangeetham -->
-  <section id="idakkaFeature" class="py-14 lg:py-20 bg-[#FDFBF7] border-b border-[#ECE3CF]">
-    <div class="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+  <section id="idakkaFeature" class="relative overflow-hidden py-14 lg:py-20 bg-[#FDFBF7] border-b border-[#ECE3CF]">
+    <img id="sopanaEdakkaBg" src="assets/images/edakka-bg.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-16 top-1/2 -translate-y-1/2 w-56 sm:w-72 opacity-15 object-contain" />
+    <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <div class="lg:col-span-6 space-y-3 sm:space-y-4">
         <div class="space-y-1">
           <p class="text-xs font-serif uppercase tracking-[0.2em] text-[#966D1B] font-semibold">Sacred Instrument</p>
@@ -219,6 +220,15 @@
         </div>
       </div>
     </div>
+      <div id="sopanaArtistShowcase" class="relative mt-2 pt-0 overflow-hidden">
+        <div class="relative z-10 flex flex-col items-center justify-end">
+          <img src="assets/images/vighnesh-idakka-stand.webp"
+               alt="Vighnesh playing Edakka"
+               class="max-h-[36vh] lg:max-h-[48vh] w-auto mx-auto object-contain drop-shadow-[0_10px_28px_rgba(250,246,238,0.95)]">
+        </div>
+        <div class="pointer-events-none select-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/80 to-transparent z-20"></div>
+      </div>
+
       <div id="chendaArtistShowcase" class="hidden relative mt-2 pt-0 overflow-hidden">
         <img src="assets/images/vighnesh-chenda-smile.webp"
              alt=""
@@ -292,6 +302,11 @@
     (function () {
       const topic = new URLSearchParams(window.location.search).get('topic');
       if (topic !== 'chenda') return;
+
+      const sopanaShowcase = document.getElementById('sopanaArtistShowcase');
+      if (sopanaShowcase) sopanaShowcase.classList.add('hidden');
+      const sopanaEdakkaBg = document.getElementById('sopanaEdakkaBg');
+      if (sopanaEdakkaBg) sopanaEdakkaBg.classList.add('hidden');
 
       document.title = 'Chenda — Ishadam | From the House of Niyyati';
       const h1 = document.querySelector('h1');

@@ -67,7 +67,7 @@
         for (let i = 0; i < 7; i++) {
           const h = document.createElement('span');
           h.textContent = '♥';
-          h.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;pointer-events:none;z-index:90;font-size:${10 + (i % 3) * 4}px;color:${i % 2 === 0 ? '#9E731B' : '#C59A3F'};transform:translate(-50%,-50%) scale(0.5);opacity:1;transition:transform 0.55s cubic-bezier(0.16,1,0.3,1),opacity 0.55s ease-out;`;
+          h.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;pointer-events:none;z-index:90;font-size:${10 + (i % 3) * 4}px;color:${i % 2 === 0 ? '#E11D48' : '#FB7185'};transform:translate(-50%,-50%) scale(0.5);opacity:1;transition:transform 0.55s cubic-bezier(0.16,1,0.3,1),opacity 0.55s ease-out;`;
           document.body.appendChild(h);
           const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
           const dist = 26 + Math.random() * 22;
@@ -87,7 +87,7 @@
 
         const flyer = document.createElement('span');
         flyer.textContent = '♥';
-        flyer.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;pointer-events:none;z-index:95;font-size:20px;color:#9E731B;transform:translate(-50%,-50%) scale(1.2);opacity:1;transition:left 0.65s cubic-bezier(0.22,1,0.36,1),top 0.65s cubic-bezier(0.45,0,0.55,1),transform 0.65s ease-in,opacity 0.2s ease 0.5s;`;
+        flyer.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;pointer-events:none;z-index:95;font-size:20px;color:#E11D48;transform:translate(-50%,-50%) scale(1.2);opacity:1;transition:left 0.65s cubic-bezier(0.22,1,0.36,1),top 0.65s cubic-bezier(0.45,0,0.55,1),transform 0.65s ease-in,opacity 0.2s ease 0.5s;`;
         document.body.appendChild(flyer);
         requestAnimationFrame(() => {
           flyer.style.left = tx + 'px';

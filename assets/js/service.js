@@ -14,7 +14,7 @@
             { tag: 'Reeds & Acoustics', image: 'assets/images/sacred-notes-swirl.webp', title: 'Harmonium & Shruti Box Tuning', body: 'Bellows sealing, reed cleaning, and 440Hz pitch calibration for clear, sustained devotional accompaniment.' }
           ]
         },
-        'kalam-varaykkal': {
+        'kalamezhuthu': {
           title: 'കളമെഴുത്ത് • Kalamezhuthu',
           eyebrow: 'Kalamezhuthu – Traditional Ritual Art of Kerala',
           subtitle: 'കേരളത്തിന്റെ പൈതൃകത്തിലും ക്ഷേത്രാനുഷ്ഠാനങ്ങളിലും വേരൂന്നിയ മനോഹരമായ ഒരു പരമ്പരാഗത കലയാണ് കളമെഴുത്ത്. അരിപ്പൊടി, മഞ്ഞൾപ്പൊടി, കരിപ്പൊടി, ഇലകളിൽ നിന്നുള്ള പച്ചപ്പൊടി തുടങ്ങിയ പ്രകൃതിദത്ത വർണ്ണങ്ങൾ ഉപയോഗിച്ച് ക്ഷേത്രങ്ങളിലെ പവിത്രമായ ഇടങ്ങളിൽ തറയിൽ ദേവതാരൂപങ്ങൾ വരയ്ക്കുന്ന സവിശേഷമായ അനുഷ്ഠാനകലയാണിത്. ഓരോ കളത്തിനും അതിന്റേതായ രൂപഭംഗിയും ആചാരപരമായ പ്രാധാന്യവുമുണ്ട്. ചിത്രകലയും ഭക്തിയും പാരമ്പര്യവും ഒത്തുചേരുന്ന ഈ കലാരൂപം കേരളത്തിന്റെ സാംസ്കാരിക പൈതൃകത്തിന്റെ അമൂല്യമായ ഭാഗമാണ്.',
@@ -68,7 +68,7 @@
       const params = new URLSearchParams(window.location.search);
       const key = params.get('topic') || 'instrument-service';
       const data = TOPICS[key] || TOPICS['instrument-service'];
-      if (key === 'kalam-varaykkal') {
+      if (key === 'kalamezhuthu') {
         document.body.classList.add("font-['Noto_Sans_Malayalam',sans-serif]");
         const heroSection = document.querySelector('section');
         if (heroSection) {
@@ -110,7 +110,7 @@
       document.getElementById('svcCtaBtn').href = 'https://wa.me/918138881308?text=' + encodeURIComponent(data.waText);
 
       const grid = document.getElementById('svcCards');
-      if (key === 'kalam-varaykkal') {
+      if (key === 'kalamezhuthu') {
         grid.className = 'relative space-y-12 sm:space-y-16';
         grid.innerHTML = `
           <div class="pointer-events-none select-none absolute -top-10 -left-16 w-72 h-72 rounded-full bg-[#EBD8A5]/45 blur-3xl -z-0"></div>
