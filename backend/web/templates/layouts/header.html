@@ -40,17 +40,6 @@
       }
       table.datatable tbody td:last-child { border-bottom: none; padding-top: 0.625rem !important; }
     }
-    @keyframes quoteScroll {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
-    }
-    .quote-marquee {
-      display: inline-block;
-      white-space: nowrap;
-      will-change: transform;
-      animation: quoteScroll 26s linear infinite;
-    }
-    .quote-marquee:hover { animation-play-state: paused; }
   </style>
 </head>
 <body class="bg-[#EFECE4] text-[#173722] antialiased">
@@ -109,9 +98,6 @@
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
           <h1 class="text-lg font-semibold text-[#173722]">{{.Title}}</h1>
-        </div>
-        <div id="dailyQuoteWrap" class="hidden md:flex flex-1 mx-6 overflow-hidden">
-          <span id="dailyQuoteText" class="quote-marquee text-xs italic text-[#4A5D4E]"></span>
         </div>
         <div class="flex items-center gap-3">
           <a href="/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-[#D5CFC2] text-[#173722] hover:bg-[#F5F2EB] transition">
