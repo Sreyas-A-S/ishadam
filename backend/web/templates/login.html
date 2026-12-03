@@ -45,7 +45,13 @@
         </div>
       </div>
       <div>
-        <label for="captcha_answer" class="block text-sm font-medium text-[#173722] mb-1.5">Security Check: <span class="font-semibold text-[#8C6B1C]">{{.CaptchaQuestion}}</span></label>
+        <label for="captcha_answer" class="block text-sm font-medium text-[#173722] mb-1.5">Security Check</label>
+        <div class="flex items-center gap-2 mb-2">
+          <img id="captchaImg" src="{{.AdminPath}}/captcha/{{.CaptchaID}}" alt="Security Captcha" class="h-11 rounded-lg border border-[#D5CFC2] select-none" />
+          <button type="button" onclick="refreshCaptcha()" title="Refresh captcha" aria-label="Refresh captcha" class="h-11 px-3 rounded-lg border border-[#D5CFC2] bg-white hover:bg-[#F5F2EB] text-[#173722] transition flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+        </div>
         <input id="captcha_answer" type="number" name="captcha_answer" required placeholder="Enter answer" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] placeholder-[#4A5D4E]/60 focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
       </div>
       <button type="submit" class="w-full py-2.5 px-4 bg-[#173722] hover:bg-[#265030] text-[#FBF9F5] text-sm font-medium rounded-xl shadow-sm transition cursor-pointer">Sign In</button>
@@ -60,6 +66,16 @@
       btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
       btn.querySelector('.eye-open').classList.toggle('hidden', isHidden);
       btn.querySelector('.eye-closed').classList.toggle('hidden', !isHidden);
+    }
+
+    function refreshCaptcha() {
+      fetch('{{.AdminPath}}/captcha/new')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          document.querySelector('input[name="captcha_id"]').value = data.id;
+          document.getElementById('captchaImg').src = data.image_url + '?t=' + Date.now();
+          document.getElementById('captcha_answer').value = '';
+        });
     }
 
     (function() {

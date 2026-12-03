@@ -133,3 +133,32 @@ func (h *AuthHandler) renderLogin(c *gin.Context, status int, errMsg string) {
 		"Error":           errMsg,
 	})
 }
+
+func (h *AuthHandler) CaptchaRefresh(c *gin.Context) {
+	id, _ := h.captcha.Generate()
+	c.JSON(http.StatusOK, gin.H{
+		"id":        id,
+		"image_url": h.cfg.AdminPath + "/captcha/" + id,
+	})
+}
+
+func (h *AuthHandler) CaptchaImage(c *gin.Context) {
+	id := c.Param("id")
+	question, ok := h.captcha.GetQuestion(id)
+	if !ok {
+		c.Status(http.StatusNotFound)
+		return
+	}
+
+	svg := fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="44" viewBox="0 0 160 44">
+  <rect width="160" height="44" rx="8" fill="#173722"/>
+  <path d="M8 14 Q45 4 85 20 T152 12" stroke="#8C6B1C" stroke-width="1.2" fill="none" opacity="0.5"/>
+  <path d="M12 34 Q55 24 95 36 T148 26" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.35"/>
+  <circle cx="28" cy="10" r="1.5" fill="#D4AF37" opacity="0.45"/>
+  <circle cx="132" cy="34" r="1.5" fill="#D4AF37" opacity="0.45"/>
+  <text x="80" y="28" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="2" fill="#FBF9F5" transform="rotate(-2 80 22)">%s</text>
+</svg>`, question)
+
+	c.Header("Cache-Control", "no-store, no-cache, must-revalidate")
+	c.Data(http.StatusOK, "image/svg+xml; charset=utf-8", []byte(svg))
+}

@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{.Title}} — Ishadam Panel</title>
   <link rel="icon" type="image/png" href="/assets/images/favicon-32x32.png" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FBF9F5] text-[#173722] antialiased">
@@ -67,7 +69,7 @@
             <span>View Site</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
-          <form action="{{.AdminPath}}/logout" method="POST">
+          <form action="{{.AdminPath}}/logout" method="POST" onsubmit="return confirm('Are you sure you want to log out?');">
             <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#173722] hover:bg-[#265030] text-[#FBF9F5] transition">Logout</button>
           </form>
         </div>

@@ -34,6 +34,8 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 		public.GET("/login", authH.LoginPage)
 		public.POST("/login", authH.LoginSubmit)
 		public.POST("/logout", authH.Logout)
+		public.GET("/captcha/new", authH.CaptchaRefresh)
+		public.GET("/captcha/:id", authH.CaptchaImage)
 	}
 
 	admin := r.Group(cfg.AdminPath)

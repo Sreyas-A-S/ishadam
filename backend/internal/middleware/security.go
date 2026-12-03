@@ -139,6 +139,7 @@ type CaptchaStore struct {
 }
 
 type captchaEntry struct {
+	question  string
 	answer    int
 	expiresAt time.Time
 }
@@ -151,15 +152,27 @@ func (s *CaptchaStore) Generate() (id string, question string) {
 	a := randInt(2, 15)
 	b := randInt(2, 15)
 	id = randomHex(12)
+	question = fmt.Sprintf("%d + %d = ?", a, b)
 
 	s.mu.Lock()
 	s.items[id] = captchaEntry{
+		question:  question,
 		answer:    a + b,
 		expiresAt: time.Now().Add(5 * time.Minute),
 	}
 	s.mu.Unlock()
 
-	return id, fmt.Sprintf("%d + %d = ?", a, b)
+	return id, question
+}
+
+func (s *CaptchaStore) GetQuestion(id string) (string, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	entry, ok := s.items[id]
+	if !ok || time.Now().After(entry.expiresAt) {
+		return "", false
+	}
+	return entry.question, true
 }
 
 func (s *CaptchaStore) Verify(id, input string) bool {
