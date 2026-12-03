@@ -52,8 +52,8 @@
     <div id="sidebarBackdrop" class="fixed inset-0 bg-[#112417]/60 z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
 
     <!-- Collapsible Sidebar -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#173722] text-[#F5F2EB] flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0">
-      <div class="h-16 flex items-center justify-between px-4 border-b border-[#265030]">
+    <aside id="sidebar" class="fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-40 w-64 bg-[#173722] text-[#F5F2EB] flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0">
+      <div class="h-16 shrink-0 flex items-center justify-between px-4 border-b border-[#265030]">
         <a href="{{.AdminPath}}" class="flex items-center overflow-hidden">
           <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-9 w-auto object-contain shrink-0 bg-[#FBF9F5] px-2 py-1 rounded-lg shadow-sm" />
         </a>
@@ -62,7 +62,7 @@
         </button>
       </div>
 
-      <nav class="flex-1 p-3 space-y-1">
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1">
         <a href="{{.AdminPath}}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{if eq .Active "dashboard"}}bg-[#265030] text-white{{else}}text-[#C5D1C8] hover:bg-[#1E432A] hover:text-white{{end}}">
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
           <span class="sidebar-label whitespace-nowrap">Dashboard</span>

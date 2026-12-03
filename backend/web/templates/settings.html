@@ -1,8 +1,8 @@
 {{template "header" .}}
 <div class="max-w-2xl">
-  <div class="bg-white rounded-2xl border border-[#E5E0D5] shadow-sm p-6 sm:p-8">
-    <h2 class="text-base font-semibold text-[#173722] mb-1">Social Media Links</h2>
-    <p class="text-xs text-[#4A5D4E] mb-6">Only platforms with a filled URL will be displayed in the public website footer.</p>
+  <div class="bg-white rounded-2xl border border-[#D5CFC2] shadow-sm p-6 sm:p-8">
+    <h2 class="text-base font-semibold text-[#173722] mb-1">Site Settings</h2>
+    <p class="text-xs text-[#4A5D4E] mb-6">Only filled fields will be displayed in the public website footer.</p>
 
     {{if .Error}}
     <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
@@ -16,47 +16,80 @@
     </div>
     {{end}}
 
-    <form action="{{.AdminPath}}/settings" method="POST" class="space-y-4">
-      <div>
-        <label for="instagram_url" class="block text-sm font-medium text-[#173722] mb-1.5">Instagram URL</label>
-        <input id="instagram_url" type="url" name="instagram_url" value="{{.Settings.InstagramURL}}" placeholder="https://instagram.com/ishadam" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+    <form action="{{.AdminPath}}/settings" method="POST" class="space-y-6">
+      <div class="flex gap-2 border-b border-[#E5E0D5] pb-3">
+        <button type="button" onclick="switchSettingsTab('social')" id="tabBtnSocial" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#173722] text-[#FBF9F5] transition">Social Media</button>
+        <button type="button" onclick="switchSettingsTab('contact')" id="tabBtnContact" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#F5F2EB] text-[#173722] hover:bg-[#E5E0D5] transition">Contact Details</button>
       </div>
 
-      <div>
-        <label for="youtube_url" class="block text-sm font-medium text-[#173722] mb-1.5">YouTube URL</label>
-        <input id="youtube_url" type="url" name="youtube_url" value="{{.Settings.YouTubeURL}}" placeholder="https://youtube.com/@ishadam" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
-      </div>
-
-      <div>
-        <label for="facebook_url" class="block text-sm font-medium text-[#173722] mb-1.5">Facebook URL</label>
-        <input id="facebook_url" type="url" name="facebook_url" value="{{.Settings.FacebookURL}}" placeholder="https://facebook.com/ishadam" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
-      </div>
-
-      <div>
-        <label for="whatsapp_url" class="block text-sm font-medium text-[#173722] mb-1.5">WhatsApp URL</label>
-        <input id="whatsapp_url" type="url" name="whatsapp_url" value="{{.Settings.WhatsAppURL}}" placeholder="https://wa.me/918138881308" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
-      </div>
-
-      <div class="pt-4 border-t border-[#E5E0D5]">
-        <h3 class="text-sm font-semibold text-[#173722] mb-3">Contact Details</h3>
-        <div class="space-y-4">
-          <div>
-            <label for="phone" class="block text-sm font-medium text-[#173722] mb-1.5">Phone</label>
-            <input id="phone" type="text" name="phone" value="{{.Settings.Phone}}" placeholder="+91-8138881308" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+      <div id="tabSocial" class="space-y-3">
+          <div class="flex items-center border border-[#D5CFC2] rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#265030] focus-within:border-[#265030] transition">
+            <span class="px-3.5 py-2.5 bg-[#F5F2EB] text-[#173722] border-r border-[#E5E0D5] flex items-center" title="Instagram">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </span>
+            <input type="url" name="instagram_url" value="{{.Settings.InstagramURL}}" placeholder="https://instagram.com/ishadam" aria-label="Instagram URL" class="w-full px-3.5 py-2.5 text-sm text-[#173722] focus:outline-none" />
           </div>
-          <div>
-            <label for="email" class="block text-sm font-medium text-[#173722] mb-1.5">Email</label>
-            <input id="email" type="email" name="email" value="{{.Settings.Email}}" placeholder="saneejjaa@ishadam.com" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+
+          <div class="flex items-center border border-[#D5CFC2] rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#265030] focus-within:border-[#265030] transition">
+            <span class="px-3.5 py-2.5 bg-[#F5F2EB] text-[#173722] border-r border-[#E5E0D5] flex items-center" title="YouTube">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9 10 15"/></svg>
+            </span>
+            <input type="url" name="youtube_url" value="{{.Settings.YouTubeURL}}" placeholder="https://youtube.com/@ishadam" aria-label="YouTube URL" class="w-full px-3.5 py-2.5 text-sm text-[#173722] focus:outline-none" />
           </div>
-          <div>
-            <label for="location" class="block text-sm font-medium text-[#173722] mb-1.5">Location</label>
-            <input id="location" type="text" name="location" value="{{.Settings.Location}}" placeholder="Trivandrum, Kerala, India" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+
+          <div class="flex items-center border border-[#D5CFC2] rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#265030] focus-within:border-[#265030] transition">
+            <span class="px-3.5 py-2.5 bg-[#F5F2EB] text-[#173722] border-r border-[#E5E0D5] flex items-center" title="Facebook">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </span>
+            <input type="url" name="facebook_url" value="{{.Settings.FacebookURL}}" placeholder="https://facebook.com/ishadam" aria-label="Facebook URL" class="w-full px-3.5 py-2.5 text-sm text-[#173722] focus:outline-none" />
           </div>
-        </div>
+
+          <div class="flex items-center border border-[#D5CFC2] rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#265030] focus-within:border-[#265030] transition">
+            <span class="px-3.5 py-2.5 bg-[#F5F2EB] text-[#173722] border-r border-[#E5E0D5] flex items-center" title="WhatsApp">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.1 8.2c.2-.5.5-.5.8-.5h.7c.2 0 .4.1.5.3.3.7.8 1.9.9 2 .1.2.1.4 0 .6-.1.2-.2.3-.4.5l-.3.3c-.2.2-.3.4-.1.7.3.5.7 1.1 1.2 1.6.6.5 1.2.9 1.8 1.2.3.1.5.1.7-.1l.5-.6c.2-.2.4-.3.6-.2.2.1 1.4.7 1.6.8.2.1.4.2.4.4 0 .3-.1 1.3-.6 1.8-.5.5-1.1.6-1.6.6-.9 0-2.3-.4-3.7-1.7-1.5-1.3-2.5-3-2.7-3.9-.3-1 .1-1.6.3-1.9z"/></svg>
+            </span>
+            <input type="url" name="whatsapp_url" value="{{.Settings.WhatsAppURL}}" placeholder="https://wa.me/918138881308" aria-label="WhatsApp URL" class="w-full px-3.5 py-2.5 text-sm text-[#173722] focus:outline-none" />
+          </div>
+      </div>
+
+      <div id="tabContact" class="space-y-3 hidden">
+          <div class="flex items-center border border-[#D5CFC2] rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#265030] focus-within:border-[#265030] transition">
+            <span class="px-3.5 py-2.5 bg-[#F5F2EB] text-[#173722] border-r border-[#E5E0D5] flex items-center" title="Phone">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <input type="text" name="phone" value="{{.Settings.Phone}}" placeholder="+91-8138881308" aria-label="Phone" class="w-full px-3.5 py-2.5 text-sm text-[#173722] focus:outline-none" />
+          </div>
+
+          <div class="flex items-center border border-[#D5CFC2] rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#265030] focus-within:border-[#265030] transition">
+            <span class="px-3.5 py-2.5 bg-[#F5F2EB] text-[#173722] border-r border-[#E5E0D5] flex items-center" title="Email">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <input type="email" name="email" value="{{.Settings.Email}}" placeholder="saneejjaa@ishadam.com" aria-label="Email" class="w-full px-3.5 py-2.5 text-sm text-[#173722] focus:outline-none" />
+          </div>
+
+          <div class="flex items-center border border-[#D5CFC2] rounded-xl bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#265030] focus-within:border-[#265030] transition">
+            <span class="px-3.5 py-2.5 bg-[#F5F2EB] text-[#173722] border-r border-[#E5E0D5] flex items-center" title="Location">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <input type="text" name="location" value="{{.Settings.Location}}" placeholder="Trivandrum, Kerala, India" aria-label="Location" class="w-full px-3.5 py-2.5 text-sm text-[#173722] focus:outline-none" />
+          </div>
       </div>
 
       <button type="submit" class="px-5 py-2.5 bg-[#173722] hover:bg-[#265030] text-[#FBF9F5] text-sm font-medium rounded-xl transition cursor-pointer">Save Settings</button>
     </form>
   </div>
 </div>
+
+<script>
+  function switchSettingsTab(tab) {
+    var isSocial = tab === 'social';
+    document.getElementById('tabSocial').classList.toggle('hidden', !isSocial);
+    document.getElementById('tabContact').classList.toggle('hidden', isSocial);
+
+    var btnSocial = document.getElementById('tabBtnSocial');
+    var btnContact = document.getElementById('tabBtnContact');
+    btnSocial.className = 'px-4 py-2 rounded-lg text-xs font-semibold transition ' + (isSocial ? 'bg-[#173722] text-[#FBF9F5]' : 'bg-[#F5F2EB] text-[#173722] hover:bg-[#E5E0D5]');
+    btnContact.className = 'px-4 py-2 rounded-lg text-xs font-semibold transition ' + (!isSocial ? 'bg-[#173722] text-[#FBF9F5]' : 'bg-[#F5F2EB] text-[#173722] hover:bg-[#E5E0D5]');
+  }
+</script>
 {{template "footer" .}}

@@ -1223,7 +1223,7 @@ document.addEventListener('dragstart', (e) => {
   if (isHome) return;
   document.querySelectorAll('#mainNav a[href^="#"], footer a[href^="#"]').forEach((a) => {
     const hash = a.getAttribute('href');
-    if (hash && hash.length > 1) a.setAttribute('href', 'index.html' + hash);
+    if (hash && hash.length > 1) a.setAttribute('href', '/' + hash);
   });
 })();
 
