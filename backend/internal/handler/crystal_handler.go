@@ -23,13 +23,22 @@ func (h *CrystalHandler) List(c *gin.Context) {
 	items, _ := h.repo.List()
 	allCats, _ := h.repo.ListCrystalCategories()
 
+	type subCatView struct {
+		ID       uint
+		Name     string
+		ParentID uint
+	}
 	var topCats []models.Category
-	var subCats []models.Category
+	var subCats []subCatView
 	for _, cat := range allCats {
 		if cat.ParentID == nil {
 			topCats = append(topCats, cat)
 		} else {
-			subCats = append(subCats, cat)
+			subCats = append(subCats, subCatView{
+				ID:       cat.ID,
+				Name:     cat.Name,
+				ParentID: *cat.ParentID,
+			})
 		}
 	}
 
