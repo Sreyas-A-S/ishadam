@@ -1,5 +1,9 @@
 {{define "footer"}}
       </main>
+      <footer class="border-t border-[#E5E0D5] bg-white/70 px-4 lg:px-8 py-3.5 text-xs text-[#4A5D4E] flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>&copy; Ishadam — From the House of Niyyati</span>
+        <span>Admin Panel</span>
+      </footer>
     </div>
   </div>
 
@@ -38,6 +42,18 @@
     if (localStorage.getItem('ishadam_sidebar_collapsed') === '1') {
       applyCollapsedState(true);
     }
+
+    (function() {
+      var preloader = document.getElementById('preloader');
+      function hidePreloader() {
+        if (!preloader || preloader.dataset.hidden) return;
+        preloader.dataset.hidden = '1';
+        preloader.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(function() { preloader.remove(); }, 300);
+      }
+      window.addEventListener('load', hidePreloader);
+      setTimeout(hidePreloader, 1500);
+    })();
   </script>
 </body>
 </html>

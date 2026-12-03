@@ -4,12 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In — Ishadam Panel</title>
+  <link rel="icon" type="image/png" href="/assets/images/favicon-32x32.png" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-[#112417] via-[#173722] to-[#1E432A] flex items-center justify-center p-4 antialiased">
+  <div id="preloader" class="fixed inset-0 z-50 bg-[#112417] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
+    <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-12 w-auto object-contain animate-pulse" />
+    <div class="w-6 h-6 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin"></div>
+  </div>
   <div class="w-full max-w-md bg-[#FBF9F5] rounded-2xl shadow-2xl border border-[#8C6B1C]/30 p-7 sm:p-9">
     <div class="flex items-center gap-3.5 mb-7">
-      <span class="w-11 h-11 rounded-xl bg-[#173722] text-[#D4AF37] font-serif text-xl font-bold flex items-center justify-center shadow-sm">I</span>
+      <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-10 w-auto object-contain rounded-lg bg-[#173722] p-1.5 shadow-sm" />
       <div>
         <h1 class="text-xl font-semibold text-[#173722] tracking-tight">Ishadam Panel</h1>
         <p class="text-xs text-[#4A5D4E]">Protected Admin Access</p>
@@ -56,6 +61,18 @@
       btn.querySelector('.eye-open').classList.toggle('hidden', isHidden);
       btn.querySelector('.eye-closed').classList.toggle('hidden', !isHidden);
     }
+
+    (function() {
+      var preloader = document.getElementById('preloader');
+      function hidePreloader() {
+        if (!preloader || preloader.dataset.hidden) return;
+        preloader.dataset.hidden = '1';
+        preloader.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(function() { preloader.remove(); }, 300);
+      }
+      window.addEventListener('load', hidePreloader);
+      setTimeout(hidePreloader, 1500);
+    })();
   </script>
 </body>
 </html>

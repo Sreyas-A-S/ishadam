@@ -5,9 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{.Title}} — Ishadam Panel</title>
+  <link rel="icon" type="image/png" href="/assets/images/favicon-32x32.png" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FBF9F5] text-[#173722] antialiased">
+  <div id="preloader" class="fixed inset-0 z-50 bg-[#112417] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
+    <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-12 w-auto object-contain animate-pulse" />
+    <div class="w-6 h-6 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin"></div>
+  </div>
   <div class="min-h-screen flex">
     <!-- Mobile backdrop -->
     <div id="sidebarBackdrop" class="fixed inset-0 bg-[#112417]/60 z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
@@ -15,9 +20,9 @@
     <!-- Collapsible Sidebar -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#173722] text-[#F5F2EB] flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0">
       <div class="h-16 flex items-center justify-between px-4 border-b border-[#265030]">
-        <a href="{{.AdminPath}}" class="flex items-center gap-3 overflow-hidden">
-          <span class="w-8 h-8 rounded-lg bg-[#8C6B1C] text-white font-serif font-bold flex items-center justify-center shrink-0">I</span>
-          <span class="sidebar-label font-semibold tracking-wide whitespace-nowrap">Ishadam Panel</span>
+        <a href="{{.AdminPath}}" class="flex items-center gap-2.5 overflow-hidden">
+          <img src="/assets/images/ishadam-header-logo-hd.png" alt="Ishadam" class="h-8 w-auto object-contain shrink-0" />
+          <span class="sidebar-label text-xs uppercase tracking-widest text-[#D4AF37] font-semibold whitespace-nowrap">Admin</span>
         </a>
         <button type="button" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex p-1.5 rounded-lg text-[#C5D1C8] hover:text-white hover:bg-[#265030]" title="Collapse sidebar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -58,9 +63,12 @@
           <h1 class="text-lg font-semibold text-[#173722]">{{.Title}}</h1>
         </div>
         <div class="flex items-center gap-3">
-          <span class="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-[#173722]/10 text-[#173722] border border-[#173722]/20">{{.AdminPath}}</span>
+          <a href="/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-[#D5CFC2] text-[#173722] hover:bg-[#F5F2EB] transition">
+            <span>View Site</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
           <form action="{{.AdminPath}}/logout" method="POST">
-            <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#E5E0D5] text-[#173722] transition">Logout</button>
+            <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#173722] hover:bg-[#265030] text-[#FBF9F5] transition">Logout</button>
           </form>
         </div>
       </header>
