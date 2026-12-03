@@ -167,8 +167,9 @@ document.getElementById('site-footer').outerHTML = {
         var phone = (data.phone || '').trim();
         if (phone) {
           phoneEl.textContent = phone;
-          var digits = phone.replace(/[^0-9]/g, '');
-          if (digits) phoneLink.href = 'https://wa.me/' + digits;
+          var tel = phone.replace(/[^0-9+]/g, '');
+          if (tel) phoneLink.href = 'tel:' + tel;
+          phoneLink.removeAttribute('target');
           phoneLink.style.display = 'flex';
         } else {
           phoneLink.style.display = 'none';

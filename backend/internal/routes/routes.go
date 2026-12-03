@@ -20,6 +20,7 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 	prodRepo := repository.NewProductRepository(db)
 	svcRepo := repository.NewServiceRepository(db)
 	settingsRepo := repository.NewSettingsRepository(db)
+	crystalRepo := repository.NewCrystalRepository(db)
 
 	limiter := middleware.NewBruteForceLimiter(5, 15*time.Minute)
 	captcha := middleware.NewCaptchaStore()
@@ -30,6 +31,7 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 	prodH := handler.NewProductHandler(cfg.AdminPath, prodRepo, catRepo)
 	svcH := handler.NewServiceHandler(cfg.AdminPath, svcRepo, catRepo)
 	settingsH := handler.NewSettingsHandler(cfg.AdminPath, settingsRepo)
+	crystalH := handler.NewCrystalHandler(cfg.AdminPath, crystalRepo)
 
 	// Public REST API
 	api := r.Group("/api/v1")
@@ -73,5 +75,10 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 
 		admin.GET("/settings", settingsH.Page)
 		admin.POST("/settings", settingsH.Update)
+
+		admin.GET("/crystals", crystalH.List)
+		admin.POST("/crystals", crystalH.Create)
+		admin.POST("/crystals/:id/update", crystalH.Update)
+		admin.POST("/crystals/:id/delete", crystalH.Delete)
 	}
 }

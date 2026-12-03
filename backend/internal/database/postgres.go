@@ -24,12 +24,16 @@ func Connect(cfg *config.Config) (*gorm.DB, error) {
 		return nil, fmt.Errorf("connect postgres: %w", err)
 	}
 
-	if err := db.AutoMigrate(&models.AdminUser{}, &models.Category{}, &models.Product{}, &models.Service{}, &models.SiteSettings{}); err != nil {
+	if err := db.AutoMigrate(&models.AdminUser{}, &models.Category{}, &models.Product{}, &models.Service{}, &models.SiteSettings{}, &models.Crystal{}); err != nil {
 		return nil, fmt.Errorf("auto migrate: %w", err)
 	}
 
 	if err := seedAdminUser(db); err != nil {
 		return nil, fmt.Errorf("seed admin user: %w", err)
+	}
+
+	if err := seedCrystalCategories(db); err != nil {
+		return nil, fmt.Errorf("seed crystal categories: %w", err)
 	}
 
 	return db, nil
@@ -53,6 +57,63 @@ func seedAdminUser(db *gorm.DB) error {
 		Username:     "admin",
 		PasswordHash: string(hash),
 	}).Error
+}
+
+func seedCrystalCategories(db *gorm.DB) error {
+	topCats := []struct {
+		Name string
+		Slug string
+	}{
+		{"Bracelets", "crystal-bracelets"},
+		{"Pendants", "crystal-pendants"},
+		{"Maala", "crystal-maala"},
+		{"Single stones", "crystal-single-stones"},
+		{"Rings", "crystal-rings"},
+		{"Diyas", "crystal-diyas"},
+		{"Candle Holder", "crystal-candle-holder"},
+	}
+
+	var braceletsID uint
+	for _, tc := range topCats {
+		var cat models.Category
+		err := db.Where("slug = ?", tc.Slug).First(&cat).Error
+		if err == gorm.ErrRecordNotFound {
+			cat = models.Category{Name: tc.Name, Slug: tc.Slug, Type: "crystal"}
+			if err := db.Create(&cat).Error; err != nil {
+				return err
+			}
+		} else if err != nil {
+			return err
+		}
+		if tc.Slug == "crystal-bracelets" {
+			braceletsID = cat.ID
+		}
+	}
+
+	if braceletsID != 0 {
+		subCats := []struct {
+			Name string
+			Slug string
+		}{
+			{"Zodiac", "crystal-bracelets-zodiac"},
+			{"Energy Blend", "crystal-bracelets-energy-blend"},
+			{"A-Z (Intention)", "crystal-bracelets-a-z-intention"},
+		}
+		for _, sc := range subCats {
+			var sub models.Category
+			err := db.Where("slug = ?", sc.Slug).First(&sub).Error
+			if err == gorm.ErrRecordNotFound {
+				pid := braceletsID
+				sub = models.Category{Name: sc.Name, Slug: sc.Slug, Type: "crystal", ParentID: &pid}
+				if err := db.Create(&sub).Error; err != nil {
+					return err
+				}
+			} else if err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 func ensureDatabase(cfg *config.Config) error {
