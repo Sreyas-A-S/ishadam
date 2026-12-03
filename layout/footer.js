@@ -131,3 +131,31 @@ document.getElementById('site-footer').outerHTML = {
                    },
     "ReadCount":  1
 }.value;
+
+(function() {
+  fetch('/api/v1/settings')
+    .then(function(res) { return res.ok ? res.json() : null; })
+    .then(function(data) {
+      if (!data) return;
+      var map = {
+        Instagram: data.instagram_url,
+        YouTube: data.youtube_url,
+        Facebook: data.facebook_url,
+        WhatsApp: data.whatsapp_url
+      };
+      Object.keys(map).forEach(function(label) {
+        var el = document.querySelector('footer a[aria-label="' + label + '"]');
+        if (!el) return;
+        var url = (map[label] || '').trim();
+        if (url) {
+          el.href = url;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    })
+    .catch(function() {});
+})();

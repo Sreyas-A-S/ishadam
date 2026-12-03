@@ -1,0 +1,44 @@
+{{template "header" .}}
+<div class="max-w-2xl">
+  <div class="bg-white rounded-2xl border border-[#E5E0D5] shadow-sm p-6 sm:p-8">
+    <h2 class="text-base font-semibold text-[#173722] mb-1">Social Media Links</h2>
+    <p class="text-xs text-[#4A5D4E] mb-6">Only platforms with a filled URL will be displayed in the public website footer.</p>
+
+    {{if .Error}}
+    <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+      {{.Error}}
+    </div>
+    {{end}}
+
+    {{if .Success}}
+    <div class="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+      {{.Success}}
+    </div>
+    {{end}}
+
+    <form action="{{.AdminPath}}/settings" method="POST" class="space-y-4">
+      <div>
+        <label for="instagram_url" class="block text-sm font-medium text-[#173722] mb-1.5">Instagram URL</label>
+        <input id="instagram_url" type="url" name="instagram_url" value="{{.Settings.InstagramURL}}" placeholder="https://instagram.com/ishadam" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+      </div>
+
+      <div>
+        <label for="youtube_url" class="block text-sm font-medium text-[#173722] mb-1.5">YouTube URL</label>
+        <input id="youtube_url" type="url" name="youtube_url" value="{{.Settings.YouTubeURL}}" placeholder="https://youtube.com/@ishadam" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+      </div>
+
+      <div>
+        <label for="facebook_url" class="block text-sm font-medium text-[#173722] mb-1.5">Facebook URL</label>
+        <input id="facebook_url" type="url" name="facebook_url" value="{{.Settings.FacebookURL}}" placeholder="https://facebook.com/ishadam" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+      </div>
+
+      <div>
+        <label for="whatsapp_url" class="block text-sm font-medium text-[#173722] mb-1.5">WhatsApp URL</label>
+        <input id="whatsapp_url" type="url" name="whatsapp_url" value="{{.Settings.WhatsAppURL}}" placeholder="https://wa.me/918138881308" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+      </div>
+
+      <button type="submit" class="px-5 py-2.5 bg-[#173722] hover:bg-[#265030] text-[#FBF9F5] text-sm font-medium rounded-xl transition cursor-pointer">Save Settings</button>
+    </form>
+  </div>
+</div>
+{{template "footer" .}}

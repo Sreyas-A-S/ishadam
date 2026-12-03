@@ -30,6 +30,7 @@ func main() {
 		"web/templates/products.html",
 		"web/templates/services.html",
 		"web/templates/password.html",
+		"web/templates/settings.html",
 	)
 
 	routes.Register(r, cfg, db)

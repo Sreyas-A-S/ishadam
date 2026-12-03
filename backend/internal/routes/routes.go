@@ -19,6 +19,7 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 	catRepo := repository.NewCategoryRepository(db)
 	prodRepo := repository.NewProductRepository(db)
 	svcRepo := repository.NewServiceRepository(db)
+	settingsRepo := repository.NewSettingsRepository(db)
 
 	limiter := middleware.NewBruteForceLimiter(5, 15*time.Minute)
 	captcha := middleware.NewCaptchaStore()
@@ -28,6 +29,13 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 	catH := handler.NewCategoryHandler(cfg.AdminPath, catRepo)
 	prodH := handler.NewProductHandler(cfg.AdminPath, prodRepo, catRepo)
 	svcH := handler.NewServiceHandler(cfg.AdminPath, svcRepo, catRepo)
+	settingsH := handler.NewSettingsHandler(cfg.AdminPath, settingsRepo)
+
+	// Public REST API
+	api := r.Group("/api/v1")
+	{
+		api.GET("/settings", settingsH.PublicGet)
+	}
 
 	public := r.Group(cfg.AdminPath)
 	{
@@ -61,5 +69,8 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 		admin.POST("/services", svcH.Create)
 		admin.POST("/services/:id/update", svcH.Update)
 		admin.POST("/services/:id/delete", svcH.Delete)
+
+		admin.GET("/settings", settingsH.Page)
+		admin.POST("/settings", settingsH.Update)
 	}
 }

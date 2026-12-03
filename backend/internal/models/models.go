@@ -49,3 +49,13 @@ type Service struct {
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
 }
+
+// SiteSettings stores global public site configuration.
+type SiteSettings struct {
+	ID           uint      `gorm:"primaryKey" json:"id"`
+	InstagramURL string    `gorm:"size:500" json:"instagram_url"`
+	YouTubeURL   string    `gorm:"size:500" json:"youtube_url"`
+	FacebookURL  string    `gorm:"size:500" json:"facebook_url"`
+	WhatsAppURL  string    `gorm:"size:500" json:"whatsapp_url"`
+	UpdatedAt    time.Time `json:"updated_at"`
+}

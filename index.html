@@ -493,8 +493,23 @@
         <div class="sacred-divider">
           <span class="swastik-symbol sacred-swastik-spin">卐</span>
         </div>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#173722]">
-          Featured Healing Crystals
+        <style>
+          @keyframes headingWave {
+            0%, 100% { transform: translateY(0); }
+            45% { transform: translateY(-7px); }
+          }
+          .wave-heading .wave-char {
+            display: inline-block;
+            will-change: transform;
+          }
+          .wave-heading:hover .wave-char {
+            animation: headingWave 0.6s ease-in-out calc(var(--i) * 30ms) 1;
+          }
+        </style>
+        <h2 class="wave-heading font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#173722] cursor-default">
+          <span class="wave-char" style="--i:0">F</span><span class="wave-char" style="--i:1">e</span><span class="wave-char" style="--i:2">a</span><span class="wave-char" style="--i:3">t</span><span class="wave-char" style="--i:4">u</span><span class="wave-char" style="--i:5">r</span><span class="wave-char" style="--i:6">e</span><span class="wave-char" style="--i:7">d</span>
+          <span class="wave-char" style="--i:8">H</span><span class="wave-char" style="--i:9">e</span><span class="wave-char" style="--i:10">a</span><span class="wave-char" style="--i:11">l</span><span class="wave-char" style="--i:12">i</span><span class="wave-char" style="--i:13">n</span><span class="wave-char" style="--i:14">g</span>
+          <span class="wave-char" style="--i:15">C</span><span class="wave-char" style="--i:16">r</span><span class="wave-char" style="--i:17">y</span><span class="wave-char" style="--i:18">s</span><span class="wave-char" style="--i:19">t</span><span class="wave-char" style="--i:20">a</span><span class="wave-char" style="--i:21">l</span><span class="wave-char" style="--i:22">s</span>
         </h2>
         <p class="font-serif italic text-lg sm:text-xl text-[#4A5D4E]">
           A curated selection from our crystal collection.

@@ -24,7 +24,7 @@ func Connect(cfg *config.Config) (*gorm.DB, error) {
 		return nil, fmt.Errorf("connect postgres: %w", err)
 	}
 
-	if err := db.AutoMigrate(&models.AdminUser{}, &models.Category{}, &models.Product{}, &models.Service{}); err != nil {
+	if err := db.AutoMigrate(&models.AdminUser{}, &models.Category{}, &models.Product{}, &models.Service{}, &models.SiteSettings{}); err != nil {
 		return nil, fmt.Errorf("auto migrate: %w", err)
 	}
 
