@@ -37,6 +37,24 @@
         <input id="whatsapp_url" type="url" name="whatsapp_url" value="{{.Settings.WhatsAppURL}}" placeholder="https://wa.me/918138881308" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
       </div>
 
+      <div class="pt-4 border-t border-[#E5E0D5]">
+        <h3 class="text-sm font-semibold text-[#173722] mb-3">Contact Details</h3>
+        <div class="space-y-4">
+          <div>
+            <label for="phone" class="block text-sm font-medium text-[#173722] mb-1.5">Phone</label>
+            <input id="phone" type="text" name="phone" value="{{.Settings.Phone}}" placeholder="+91-8138881308" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-[#173722] mb-1.5">Email</label>
+            <input id="email" type="email" name="email" value="{{.Settings.Email}}" placeholder="saneejjaa@ishadam.com" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+          </div>
+          <div>
+            <label for="location" class="block text-sm font-medium text-[#173722] mb-1.5">Location</label>
+            <input id="location" type="text" name="location" value="{{.Settings.Location}}" placeholder="Trivandrum, Kerala, India" class="w-full px-3.5 py-2.5 bg-white border border-[#D5CFC2] rounded-xl text-sm text-[#173722] focus:outline-none focus:ring-2 focus:ring-[#265030] focus:border-[#265030] transition" />
+          </div>
+        </div>
+      </div>
+
       <button type="submit" class="px-5 py-2.5 bg-[#173722] hover:bg-[#265030] text-[#FBF9F5] text-sm font-medium rounded-xl transition cursor-pointer">Save Settings</button>
     </form>
   </div>

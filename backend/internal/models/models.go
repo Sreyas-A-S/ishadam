@@ -57,5 +57,8 @@ type SiteSettings struct {
 	YouTubeURL   string    `gorm:"size:500" json:"youtube_url"`
 	FacebookURL  string    `gorm:"size:500" json:"facebook_url"`
 	WhatsAppURL  string    `gorm:"size:500" json:"whatsapp_url"`
+	Phone        string    `gorm:"size:60" json:"phone"`
+	Email        string    `gorm:"size:160" json:"email"`
+	Location     string    `gorm:"size:255" json:"location"`
 	UpdatedAt    time.Time `json:"updated_at"`
 }

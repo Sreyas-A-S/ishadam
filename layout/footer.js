@@ -133,6 +133,10 @@ document.getElementById('site-footer').outerHTML = {
 }.value;
 
 (function() {
+  document.querySelectorAll('footer a[aria-label="Instagram"], footer a[aria-label="YouTube"], footer a[aria-label="Facebook"], footer a[aria-label="WhatsApp"]').forEach(function(el) {
+    el.style.display = 'none';
+  });
+
   fetch('/api/v1/settings')
     .then(function(res) { return res.ok ? res.json() : null; })
     .then(function(data) {
@@ -151,11 +155,50 @@ document.getElementById('site-footer').outerHTML = {
           el.href = url;
           el.target = '_blank';
           el.rel = 'noopener noreferrer';
-          el.style.display = '';
+          el.style.display = 'flex';
         } else {
           el.style.display = 'none';
         }
       });
+
+      var phoneEl = document.querySelector('footer a[href^="https://wa.me/"] span');
+      var phoneLink = document.querySelector('footer a[href^="https://wa.me/"]');
+      if (phoneEl && phoneLink) {
+        var phone = (data.phone || '').trim();
+        if (phone) {
+          phoneEl.textContent = phone;
+          var digits = phone.replace(/[^0-9]/g, '');
+          if (digits) phoneLink.href = 'https://wa.me/' + digits;
+          phoneLink.style.display = 'flex';
+        } else {
+          phoneLink.style.display = 'none';
+        }
+      }
+
+      var emailLink = document.querySelector('footer a[href^="mailto:"]');
+      if (emailLink) {
+        var email = (data.email || '').trim();
+        var emailSpan = emailLink.querySelector('span');
+        if (email && emailSpan) {
+          emailLink.href = 'mailto:' + email;
+          emailSpan.textContent = email;
+          emailLink.style.display = 'flex';
+        } else {
+          emailLink.style.display = 'none';
+        }
+      }
+
+      var locIcon = document.querySelector('footer [data-lucide="map-pin"]');
+      if (locIcon && locIcon.parentElement) {
+        var loc = (data.location || '').trim();
+        var locSpan = locIcon.parentElement.querySelector('span');
+        if (loc && locSpan) {
+          locSpan.textContent = loc;
+          locIcon.parentElement.style.display = 'flex';
+        } else {
+          locIcon.parentElement.style.display = 'none';
+        }
+      }
     })
     .catch(function() {});
 })();

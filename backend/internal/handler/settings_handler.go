@@ -29,6 +29,9 @@ func (h *SettingsHandler) PublicGet(c *gin.Context) {
 		"youtube_url":   s.YouTubeURL,
 		"facebook_url":  s.FacebookURL,
 		"whatsapp_url":  s.WhatsAppURL,
+		"phone":         s.Phone,
+		"email":         s.Email,
+		"location":      s.Location,
 	})
 }
 
@@ -57,6 +60,9 @@ func (h *SettingsHandler) Update(c *gin.Context) {
 	s.YouTubeURL = strings.TrimSpace(c.PostForm("youtube_url"))
 	s.FacebookURL = strings.TrimSpace(c.PostForm("facebook_url"))
 	s.WhatsAppURL = strings.TrimSpace(c.PostForm("whatsapp_url"))
+	s.Phone = strings.TrimSpace(c.PostForm("phone"))
+	s.Email = strings.TrimSpace(c.PostForm("email"))
+	s.Location = strings.TrimSpace(c.PostForm("location"))
 
 	if err := h.repo.Update(s); err != nil {
 		c.HTML(http.StatusInternalServerError, "settings.html", gin.H{

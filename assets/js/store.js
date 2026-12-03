@@ -43,15 +43,15 @@
         allCards.forEach((c) => {
           if (!c.favBtn) return;
           const isFav = favs.has(c.id);
-          c.favBtn.classList.toggle('bg-[#FDF3DC]', isFav);
-          c.favBtn.classList.toggle('border-[#9E731B]', isFav);
+          c.favBtn.classList.toggle('bg-rose-50', isFav);
+          c.favBtn.classList.toggle('border-rose-300', isFav);
           c.favBtn.classList.toggle('bg-[#FFFDF9]/90', !isFav);
           c.favBtn.classList.toggle('border-[#DFC789]/80', !isFav);
           const svg = c.favBtn.querySelector('svg');
           if (svg) {
-            svg.setAttribute('fill', isFav ? '#9E731B' : 'none');
-            svg.style.fill = isFav ? '#9E731B' : 'none';
-            svg.style.color = isFav ? '#9E731B' : '#78716C';
+            svg.setAttribute('fill', isFav ? '#E11D48' : 'none');
+            svg.style.fill = isFav ? '#E11D48' : 'none';
+            svg.style.color = isFav ? '#E11D48' : '#78716C';
           }
         });
         if (favCountEl) favCountEl.textContent = `(${favs.size})`;

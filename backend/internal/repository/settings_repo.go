@@ -20,6 +20,9 @@ func (r *SettingsRepository) Get() (*models.SiteSettings, error) {
 	if err == gorm.ErrRecordNotFound {
 		s = models.SiteSettings{
 			WhatsAppURL: "https://wa.me/918138881308",
+			Phone:       "+91-8138881308",
+			Email:       "saneejjaa@ishadam.com",
+			Location:    "Trivandrum, Kerala, India",
 		}
 		if createErr := r.db.Create(&s).Error; createErr != nil {
 			return nil, createErr
