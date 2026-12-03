@@ -81,6 +81,13 @@ func (h *AuthHandler) ChangePasswordPage(c *gin.Context) {
 }
 
 func (h *AuthHandler) ChangePasswordSubmit(c *gin.Context) {
+	key := "pw:" + c.ClientIP()
+	if blocked, remaining := h.limiter.IsBlocked(key); blocked {
+		mins := int(remaining.Minutes()) + 1
+		h.renderPasswordPage(c, http.StatusTooManyRequests, fmt.Sprintf("Too many failed attempts. Try again in %d minute(s).", mins), "")
+		return
+	}
+
 	currentPassword := c.PostForm("current_password")
 	newPassword := c.PostForm("new_password")
 	confirmPassword := c.PostForm("confirm_password")
@@ -96,6 +103,7 @@ func (h *AuthHandler) ChangePasswordSubmit(c *gin.Context) {
 
 	user, err := h.adminRepo.FindByUsername("admin")
 	if err != nil || bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(currentPassword)) != nil {
+		h.limiter.RecordFailure(key)
 		h.renderPasswordPage(c, http.StatusUnauthorized, "Current password is incorrect.", "")
 		return
 	}
@@ -111,6 +119,7 @@ func (h *AuthHandler) ChangePasswordSubmit(c *gin.Context) {
 		return
 	}
 
+	h.limiter.Reset(key)
 	h.renderPasswordPage(c, http.StatusOK, "", "Password updated successfully.")
 }
 
