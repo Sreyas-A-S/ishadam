@@ -37,16 +37,22 @@ func (h *CategoryHandler) List(c *gin.Context) {
 func (h *CategoryHandler) Create(c *gin.Context) {
 	name := strings.TrimSpace(c.PostForm("name"))
 	catType := strings.TrimSpace(c.PostForm("type"))
-	if catType != "service" {
+	if catType != "service" && catType != "crystal" {
 		catType = "product"
 	}
 	slug := strings.ToLower(strings.ReplaceAll(name, " ", "-"))
+	var parentID *uint
+	if pid, err := strconv.ParseUint(c.PostForm("parent_id"), 10, 64); err == nil && pid > 0 {
+		v := uint(pid)
+		parentID = &v
+	}
 
 	if name != "" {
 		_ = h.repo.Create(&models.Category{
-			Name: name,
-			Slug: slug,
-			Type: catType,
+			Name:     name,
+			Slug:     slug,
+			Type:     catType,
+			ParentID: parentID,
 		})
 	}
 	c.Redirect(http.StatusSeeOther, h.adminPath+"/categories")

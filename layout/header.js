@@ -137,4 +137,61 @@ document.getElementById('site-header').outerHTML = {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop && !backdrop.classList.contains('hidden')) closeSidebar(); });
 
   renderSidebar();
+
+  document.querySelectorAll('header a[aria-label="Instagram"], header a[aria-label="YouTube"], header a[aria-label="Facebook"]').forEach(function(el) {
+    el.style.display = 'none';
+  });
+
+  fetch('/api/v1/settings')
+    .then(function(res) { return res.ok ? res.json() : null; })
+    .then(function(data) {
+      if (!data) return;
+      var map = {
+        Instagram: data.instagram_url,
+        YouTube: data.youtube_url,
+        Facebook: data.facebook_url
+      };
+      Object.keys(map).forEach(function(label) {
+        var el = document.querySelector('header a[aria-label="' + label + '"]');
+        if (!el) return;
+        var url = (map[label] || '').trim();
+        if (url) {
+          el.href = url;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+          el.style.display = 'flex';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      var phoneLink = document.querySelector('header a[href^="https://wa.me/"]');
+      if (phoneLink) {
+        var phone = (data.phone || '').trim();
+        var phoneSpan = phoneLink.querySelector('span');
+        if (phone && phoneSpan) {
+          phoneSpan.textContent = phone;
+          var tel = phone.replace(/[^0-9+]/g, '');
+          if (tel) phoneLink.href = 'tel:' + tel;
+          phoneLink.removeAttribute('target');
+          phoneLink.style.display = 'flex';
+        } else {
+          phoneLink.style.display = 'none';
+        }
+      }
+
+      var emailLink = document.querySelector('header a[href^="mailto:"]');
+      if (emailLink) {
+        var email = (data.email || '').trim();
+        var emailSpan = emailLink.querySelector('span');
+        if (email && emailSpan) {
+          emailLink.href = 'mailto:' + email;
+          emailSpan.textContent = email;
+          emailLink.style.display = 'flex';
+        } else {
+          emailLink.style.display = 'none';
+        }
+      }
+    })
+    .catch(function() {});
 })();

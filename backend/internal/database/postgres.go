@@ -71,6 +71,9 @@ func seedCrystalCategories(db *gorm.DB) error {
 		{"Rings", "crystal-rings"},
 		{"Diyas", "crystal-diyas"},
 		{"Candle Holder", "crystal-candle-holder"},
+		{"Hangings", "crystal-hangings"},
+		{"Combo Offer", "crystal-combo-offer"},
+		{"Others", "crystal-others"},
 	}
 
 	var braceletsID uint
