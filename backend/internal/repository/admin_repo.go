@@ -21,3 +21,9 @@ func (r *AdminRepository) FindByUsername(username string) (*models.AdminUser, er
 	}
 	return &user, nil
 }
+
+func (r *AdminRepository) UpdatePassword(username, newPasswordHash string) error {
+	return r.db.Model(&models.AdminUser{}).
+		Where("username = ?", username).
+		Update("password_hash", newPasswordHash).Error
+}

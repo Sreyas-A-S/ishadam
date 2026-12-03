@@ -42,6 +42,9 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 		admin.GET("", dashH.Index)
 		admin.GET("/", dashH.Index)
 
+		admin.GET("/password", authH.ChangePasswordPage)
+		admin.POST("/password", authH.ChangePasswordSubmit)
+
 		admin.GET("/categories", catH.List)
 		admin.POST("/categories", catH.Create)
 		admin.POST("/categories/:id/update", catH.Update)

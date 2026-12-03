@@ -76,6 +76,54 @@ func (h *AuthHandler) Logout(c *gin.Context) {
 	c.Redirect(http.StatusSeeOther, h.cfg.AdminPath+"/login")
 }
 
+func (h *AuthHandler) ChangePasswordPage(c *gin.Context) {
+	h.renderPasswordPage(c, http.StatusOK, "", "")
+}
+
+func (h *AuthHandler) ChangePasswordSubmit(c *gin.Context) {
+	currentPassword := c.PostForm("current_password")
+	newPassword := c.PostForm("new_password")
+	confirmPassword := c.PostForm("confirm_password")
+
+	if len(newPassword) < 8 {
+		h.renderPasswordPage(c, http.StatusBadRequest, "New password must be at least 8 characters.", "")
+		return
+	}
+	if newPassword != confirmPassword {
+		h.renderPasswordPage(c, http.StatusBadRequest, "New password and confirmation do not match.", "")
+		return
+	}
+
+	user, err := h.adminRepo.FindByUsername("admin")
+	if err != nil || bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(currentPassword)) != nil {
+		h.renderPasswordPage(c, http.StatusUnauthorized, "Current password is incorrect.", "")
+		return
+	}
+
+	hash, err := bcrypt.GenerateFromPassword([]byte(newPassword), bcrypt.DefaultCost)
+	if err != nil {
+		h.renderPasswordPage(c, http.StatusInternalServerError, "Failed to hash new password.", "")
+		return
+	}
+
+	if err := h.adminRepo.UpdatePassword(user.Username, string(hash)); err != nil {
+		h.renderPasswordPage(c, http.StatusInternalServerError, "Failed to update password.", "")
+		return
+	}
+
+	h.renderPasswordPage(c, http.StatusOK, "", "Password updated successfully.")
+}
+
+func (h *AuthHandler) renderPasswordPage(c *gin.Context, status int, errMsg, successMsg string) {
+	c.HTML(status, "password.html", gin.H{
+		"Title":     "Change Password",
+		"Active":    "password",
+		"AdminPath": h.cfg.AdminPath,
+		"Error":     errMsg,
+		"Success":   successMsg,
+	})
+}
+
 func (h *AuthHandler) renderLogin(c *gin.Context, status int, errMsg string) {
 	id, question := h.captcha.Generate()
 	c.HTML(status, "login.html", gin.H{
